@@ -1,23 +1,64 @@
-import { useEffect } from 'react'
-import { Link, Outlet, useLocation } from 'react-router-dom'
+import * as React from 'react'
+import { Link, Outlet, useLocation, useNavigate } from 'react-router-dom'
 import { Leaf } from 'lucide-react'
 import { CLIENT_INFO } from '@/data/fallingLeafData'
 import { DesktopDeviceFrame } from '@/components/layout/DesktopDeviceFrame'
 import { MobileBottomNav } from '@/components/layout/MobileBottomNav'
 import { Navbar } from '@/components/layout/Navbar'
+import { OnboardingScreen } from '@/components/onboarding/OnboardingScreen'
+import { SplashScreen } from '@/components/onboarding/SplashScreen'
 
 const CURRENT_YEAR = new Date().getFullYear()
+const ONBOARDING_STORAGE_KEY = 'fallingleaf_onboarding_seen_session'
+
+type IntroStage = 'splash' | 'onboarding' | 'done'
 
 export function Layout() {
   const { pathname } = useLocation()
+  const navigate = useNavigate()
+  const [introStage, setIntroStage] = React.useState<IntroStage>('splash')
 
-  useEffect(() => {
+  React.useEffect(() => {
     window.scrollTo({ top: 0, behavior: 'instant' })
   }, [pathname])
+
+  React.useEffect(() => {
+    const forceOnboarding =
+      typeof window !== 'undefined' &&
+      new URLSearchParams(window.location.search).get('onboarding') === '1'
+    const alreadyDone =
+      typeof window !== 'undefined' && sessionStorage.getItem(ONBOARDING_STORAGE_KEY) === 'true'
+
+    const timer = window.setTimeout(() => {
+      if (alreadyDone && !forceOnboarding) {
+        setIntroStage('done')
+      } else {
+        setIntroStage('onboarding')
+      }
+    }, 1500)
+
+    return () => window.clearTimeout(timer)
+  }, [])
+
+  const handleOnboardingComplete = (goToQuote = false) => {
+    try {
+      sessionStorage.setItem(ONBOARDING_STORAGE_KEY, 'true')
+    } catch {
+      // Ignore storage errors in restricted environments
+    }
+    setIntroStage('done')
+    if (goToQuote) {
+      navigate('/quote')
+    }
+  }
 
   return (
     <DesktopDeviceFrame>
       <div className="flex min-h-screen flex-col bg-background text-foreground">
+        {introStage === 'splash' && <SplashScreen />}
+        {introStage === 'onboarding' && (
+          <OnboardingScreen onComplete={handleOnboardingComplete} />
+        )}
         <Navbar />
         <main className="flex-1">
           <Outlet />
@@ -57,6 +98,9 @@ export function Layout() {
               </Link>
               <Link to="/contact" className="hover:text-primary transition-colors">
                 Contact
+              </Link>
+              <Link to="/onboarding" className="hover:text-primary transition-colors">
+                App Tour
               </Link>
             </div>
 

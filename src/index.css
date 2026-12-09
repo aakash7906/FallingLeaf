@@ -1,0 +1,159 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  --background: #f8faf8;
+  --foreground: #0f1f14;
+
+  --card: #ffffff;
+  --card-foreground: #0f1f14;
+
+  --popover: #ffffff;
+  --popover-foreground: #0f1f14;
+
+  /* Primary: Lush Emerald Forest for crisp, modern contrast */
+  --primary: #15803d;
+  --primary-foreground: #ffffff;
+
+  /* Secondary: Fresh Soft Sage surface */
+  --secondary: #e8f3eb;
+  --secondary-foreground: #143620;
+
+  --muted: #eef4ef;
+  --muted-foreground: #4c6354;
+
+  /* Accent: Warm Falling Leaf Amber-Gold */
+  --accent: #d97706;
+  --accent-foreground: #ffffff;
+
+  --destructive: #dc2626;
+  --destructive-foreground: #ffffff;
+
+  --border: #dce8df;
+  --input: #cfe0d4;
+  --ring: #16a34a;
+
+  --inverted: #0d2616;
+  --inverted-foreground: #f8faf8;
+
+  --outline: #cfe0d4;
+  --outline-foreground: #143620;
+
+  --success: #15803d;
+  --success-foreground: #ffffff;
+
+  --warning: #d97706;
+  --warning-foreground: #ffffff;
+
+  --radius: 0.875rem;
+}
+
+.dark {
+  --background: #141711;
+  --foreground: #f2f2ec;
+
+  --card: #1c2017;
+  --card-foreground: #f2f2ec;
+
+  --popover: #1c2017;
+  --popover-foreground: #f2f2ec;
+
+  --primary: #9da063;
+  --primary-foreground: #141711;
+
+  --secondary: #252a1e;
+  --secondary-foreground: #e6e7dc;
+
+  --muted: #22261c;
+  --muted-foreground: #a5a998;
+
+  --accent: #8d8952;
+  --accent-foreground: #ffffff;
+
+  --destructive: #dc2626;
+  --destructive-foreground: #fef2f2;
+
+  --border: #2e3426;
+  --input: #363d2d;
+  --ring: #9da063;
+
+  --inverted: #f2f2ec;
+  --inverted-foreground: #141711;
+
+  --outline: #363d2d;
+  --outline-foreground: #e6e7dc;
+
+  --success: #3c8249;
+  --success-foreground: #f3faf4;
+
+  --warning: #d97706;
+  --warning-foreground: #141711;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-inverted: var(--inverted);
+  --color-inverted-foreground: var(--inverted-foreground);
+  --color-outline: var(--outline);
+  --color-outline-foreground: var(--outline-foreground);
+  --color-success: var(--success);
+  --color-success-foreground: var(--success-foreground);
+  --color-warning: var(--warning);
+  --color-warning-foreground: var(--warning-foreground);
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-tap-highlight-color: transparent;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    overflow-x: clip;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+
+  html::-webkit-scrollbar,
+  body::-webkit-scrollbar,
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .no-scrollbar {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+}

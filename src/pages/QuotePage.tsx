@@ -11,7 +11,7 @@ import {
   Trash2,
 } from 'lucide-react'
 import type { QuoteFormData } from '@/types/landscape'
-import { CLIENT_INFO, SERVICES } from '@/data/fallingLeafData'
+import { SERVICES } from '@/data/fallingLeafData'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
@@ -89,28 +89,6 @@ export function QuotePage() {
 
   const validateAndNext = () => {
     setError(null)
-    if (step === 0 && form.selectedServices.length === 0) {
-      setError('Please select at least one service to continue.')
-      return
-    }
-    if (step === 1 && form.projectDescription.trim().length < 10) {
-      setError('Please provide a brief description of your project (at least 10 characters).')
-      return
-    }
-    if (step === 2) {
-      if (!form.name.trim()) {
-        setError('Please enter your full name.')
-        return
-      }
-      if (!form.email.trim() || !form.email.includes('@')) {
-        setError('Please enter a valid email address.')
-        return
-      }
-      if (!form.address.trim()) {
-        setError('Please enter your property street, city, and zip code.')
-        return
-      }
-    }
     setStep((prev) => Math.min(prev + 1, 3))
   }
 
@@ -179,18 +157,6 @@ export function QuotePage() {
                 <span className="font-medium text-foreground">{form.photoNames.length}</span>
               </div>
             </div>
-
-            <p className="text-xs text-muted-foreground">
-              Need immediate assistance? Call us directly at{' '}
-              <a href={CLIENT_INFO.phoneHref} className="font-semibold text-primary underline">
-                {CLIENT_INFO.phone}
-              </a>{' '}
-              or email{' '}
-              <a href={CLIENT_INFO.emailHref} className="font-semibold text-primary underline">
-                {CLIENT_INFO.email}
-              </a>
-              .
-            </p>
 
             <div className="flex flex-col gap-2.5 sm:flex-row sm:justify-center">
               <Button onClick={resetWorkflow} variant="outline">
@@ -331,7 +297,7 @@ export function QuotePage() {
                   onChange={(e) =>
                     setForm((prev) => ({ ...prev, yardMeasurements: e.target.value }))
                   }
-                  placeholder="e.g., Front bed ~25ft x 6ft, or 0.4 acre lot"
+                  placeholder="e.g. Front bed ~25ft x 6ft"
                 />
               </div>
 
@@ -343,7 +309,7 @@ export function QuotePage() {
                   onChange={(e) =>
                     setForm((prev) => ({ ...prev, projectDescription: e.target.value }))
                   }
-                  placeholder="Describe your yard goals, plant preferences (native/non-native), hardscape ideas, or maintenance needs..."
+                  placeholder="Describe your yard goals."
                 />
               </div>
 

@@ -24,18 +24,6 @@ export function ContactPage() {
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault()
     setError(null)
-    if (!name.trim()) {
-      setError('Please enter your name.')
-      return
-    }
-    if (!email.trim() || !email.includes('@')) {
-      setError('Please enter a valid email address.')
-      return
-    }
-    if (message.trim().length < 8) {
-      setError('Please enter a short message or question.')
-      return
-    }
     setSent(true)
   }
 

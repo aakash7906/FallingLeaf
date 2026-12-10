@@ -120,8 +120,6 @@ export function HomePage() {
               <h2 className="text-xl font-bold tracking-tight text-foreground sm:text-2xl">
                 Experienced & Creative Landscape
               </h2>
-              {/* <p className="text-sm text-muted-foreground">{CLIENT_INFO.experienceCopy}</p> */}
-
               <div className="grid grid-cols-2 gap-2 pt-1">
                 <div className="flex items-center gap-1.5 text-xs font-medium text-foreground">
                   <Award className="h-4 w-4 shrink-0 text-primary" />

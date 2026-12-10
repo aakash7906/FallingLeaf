@@ -1,8 +1,7 @@
 import * as React from 'react'
 import { useNavigate } from 'react-router-dom'
-import { ArrowRight, Sparkles } from 'lucide-react'
+import { ArrowRight } from 'lucide-react'
 import { CLIENT_INFO, GALLERY_ITEMS } from '@/data/fallingLeafData'
-import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { cn } from '@/lib/utils'
 
@@ -26,7 +25,7 @@ const SLIDES: OnboardingSlide[] = [
   {
     badge: 'Simple 4-Step Estimate',
     title: 'Get a Custom Yard Quote',
-    image: GALLERY_ITEMS[0].image,
+    image: '/images/onboarding-front-walk-hd.jpg',
   },
 ]
 
@@ -57,89 +56,79 @@ export function OnboardingScreen({ onComplete }: OnboardingScreenProps) {
       role="dialog"
       aria-modal="true"
       aria-label="Welcome to Falling Leaf"
-      className="fixed inset-0 z-50 flex flex-col bg-background text-foreground"
+      className="fixed inset-0 z-50 flex flex-col overflow-hidden bg-black text-white"
     >
+      {/* Full-Screen Background Image & Gradient Overlay */}
+      <img
+        src={currentSlide.image}
+        alt={currentSlide.title}
+        className="absolute inset-0 h-full w-full object-cover"
+      />
+      <div className="absolute inset-0 bg-gradient-to-b from-black/30 via-transparent to-black/65" />
+
       {/* Top Bar */}
-      <div className="flex items-center justify-between px-5 pt-4 pb-2">
+      <div className="relative z-10 flex items-center justify-between px-5 pt-4 pb-2">
         <div className="flex items-center gap-2">
           <img
             src={CLIENT_INFO.logoUrl}
             alt={`${CLIENT_INFO.name} logo`}
-            className="h-7 w-7 rounded-lg border border-border bg-card object-contain p-0.5"
+            className="h-7 w-7 rounded-lg border border-white/20 bg-white/90 object-contain p-0.5"
           />
-          <span className="text-sm font-bold text-foreground">{CLIENT_INFO.name}</span>
+          <span className="text-sm font-bold text-white drop-shadow-sm">{CLIENT_INFO.name}</span>
         </div>
 
         <button
           type="button"
           onClick={() => handleFinish(false)}
-          className="rounded-full px-3 py-1.5 text-xs font-semibold text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground cursor-pointer"
+          className="rounded-full px-3 py-1.5 text-xs font-semibold text-white/85 transition-colors hover:bg-white/15 hover:text-white cursor-pointer"
         >
           Skip
         </button>
       </div>
 
-      {/* Visual Card & Controls */}
-      <div className="flex flex-1 flex-col px-5 pb-6 pt-2 overflow-y-auto no-scrollbar">
-        <div className="flex flex-1 flex-col items-center justify-center gap-5 py-4">
-          <div className="relative aspect-[4/3] w-full overflow-hidden rounded-3xl border border-border bg-muted shadow-md">
-            <img
-              src={currentSlide.image}
-              alt={currentSlide.title}
-              className="h-full w-full object-cover"
+      {/* Bottom Content & Controls */}
+      <div className="relative z-10 mt-auto flex flex-col items-center space-y-5 px-5 pb-8 pt-6">
+        {/* Progress Dots */}
+        <div className="flex items-center justify-center gap-2" aria-label="Onboarding progress">
+          {SLIDES.map((slide, idx) => (
+            <button
+              key={slide.title}
+              type="button"
+              aria-label={`Go to slide ${idx + 1}`}
+              onClick={() => setSlideIndex(idx)}
+              className={cn(
+                'h-2 rounded-full transition-all duration-200 cursor-pointer',
+                idx === slideIndex
+                  ? 'w-7 bg-white'
+                  : 'w-2 bg-white/40 hover:bg-white/70',
+              )}
             />
-            <div className="absolute inset-0 bg-gradient-to-t from-inverted/70 via-transparent to-transparent" />
-            <div className="absolute bottom-3 left-3">
-              <Badge variant="accent" className="shadow-sm">
-                <Sparkles className="h-3 w-3" />
-                {currentSlide.badge}
-              </Badge>
-            </div>
-          </div>
+          ))}
+        </div>
 
-          <h2 className="text-center text-2xl font-bold tracking-tight text-foreground">
+        <div className="flex flex-col items-center gap-2.5 text-center">
+          <h2 className="text-2xl font-bold tracking-tight text-white drop-shadow-sm">
             {currentSlide.title}
           </h2>
         </div>
 
-        <div className="space-y-5 pt-2">
-
-          {/* Progress Dots */}
-          <div className="flex items-center justify-center gap-2" aria-label="Onboarding progress">
-            {SLIDES.map((slide, idx) => (
-              <button
-                key={slide.title}
-                type="button"
-                aria-label={`Go to slide ${idx + 1}`}
-                onClick={() => setSlideIndex(idx)}
-                className={cn(
-                  'h-2 rounded-full transition-all duration-200 cursor-pointer',
-                  idx === slideIndex
-                    ? 'w-7 bg-primary'
-                    : 'w-2 bg-border hover:bg-muted-foreground/40',
-                )}
-              />
-            ))}
-          </div>
-
-          {/* Action Buttons */}
-          <div className="space-y-2.5">
-            {isLastSlide ? (
-              <Button size="lg" className="w-full" onClick={() => handleFinish(false)}>
-                Explore App
-                <ArrowRight className="h-4 w-4" />
-              </Button>
-            ) : (
-              <Button
-                size="lg"
-                className="w-full"
-                onClick={() => setSlideIndex((prev) => prev + 1)}
-              >
-                Next
-                <ArrowRight className="h-4 w-4" />
-              </Button>
-            )}
-          </div>
+        {/* Action Buttons */}
+        <div className="w-full pt-1">
+          {isLastSlide ? (
+            <Button size="lg" className="w-full" onClick={() => handleFinish(false)}>
+              Explore App
+              <ArrowRight className="h-4 w-4" />
+            </Button>
+          ) : (
+            <Button
+              size="lg"
+              className="w-full"
+              onClick={() => setSlideIndex((prev) => prev + 1)}
+            >
+              Next
+              <ArrowRight className="h-4 w-4" />
+            </Button>
+          )}
         </div>
       </div>
     </div>

@@ -209,9 +209,7 @@ export function QuotePage() {
   return (
     <div className="mx-auto max-w-3xl space-y-5 px-4 pt-4 pb-8 sm:space-y-6 sm:px-6 sm:py-8">
       <SectionHeader
-        title="Request an Estimate"
-        description="Share yard measurements, project notes & photos."
-      />
+        title="Request an Estimate" />
 
       {/* Stepper */}
       <div className="grid grid-cols-4 gap-2">

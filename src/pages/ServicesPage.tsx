@@ -45,7 +45,6 @@ export function ServicesPage() {
     <div className="mx-auto max-w-6xl space-y-5 px-4 pt-4 pb-8 sm:space-y-8 sm:px-6 sm:py-8">
       <SectionHeader
         title="Landscape Services"
-        description="Maintenance, design, stonework & evening lighting."
       />
 
       {/* Search & Category Filter */}

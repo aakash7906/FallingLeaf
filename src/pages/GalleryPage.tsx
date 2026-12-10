@@ -38,7 +38,6 @@ export function GalleryPage() {
     <div className="mx-auto max-w-6xl space-y-5 px-4 pt-4 pb-8 sm:space-y-6 sm:px-6 sm:py-8">
       <SectionHeader
         title="Photo Gallery"
-        description="Tap any photo to inspect or request a similar project."
       />
 
       {/* Category Dropdown */}

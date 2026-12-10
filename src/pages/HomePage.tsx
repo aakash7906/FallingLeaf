@@ -5,7 +5,6 @@ import {
   CheckCircle2,
   Layers,
   Lightbulb,
-  Phone,
   ShieldCheck,
   Sparkles,
   Trees,
@@ -55,53 +54,18 @@ export function HomePage() {
   return (
     <div className="space-y-10 pb-8">
       {/* Hero Section */}
-      <section className="relative overflow-hidden border-b border-border bg-inverted text-inverted-foreground">
+      <section className="relative flex min-h-[340px] items-end overflow-hidden border-b border-border bg-inverted text-inverted-foreground sm:min-h-[440px]">
         <img
           src={CLIENT_INFO.heroImageUrl}
           alt="Falling Leaf landscaped residential property"
-          className="absolute inset-0 h-full w-full object-cover opacity-55"
+          className="absolute inset-0 h-full w-full object-cover opacity-90"
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-inverted/90 via-inverted/55 to-inverted/30" />
-        <div className="relative mx-auto max-w-6xl px-4 py-10 sm:px-6 sm:py-16">
-          <div className="max-w-2xl space-y-4">
-            <div className="flex flex-wrap items-center gap-2">
-              <Badge variant="accent" className="px-3 py-1 text-xs">
-                {CLIENT_INFO.subtitle}
-              </Badge>
-              <Badge
-                variant="outline"
-                className="border-inverted-foreground/30 bg-inverted/60 text-inverted-foreground"
-              >
-                {CLIENT_INFO.experienceYears} Years
-              </Badge>
-            </div>
-
-            <h1 className="text-3xl font-bold leading-tight tracking-tight sm:text-5xl">
+        <div className="absolute inset-0 bg-gradient-to-t from-inverted/90 via-inverted/40 to-transparent" />
+        <div className="relative mx-auto w-full max-w-6xl px-4 pb-6 pt-16 sm:px-6 sm:pb-10">
+          <div className="max-w-2xl">
+            <h1 className="text-2xl font-bold leading-tight tracking-tight sm:text-5xl">
               {CLIENT_INFO.tagline}
             </h1>
-
-            <p className="text-sm text-inverted-foreground/85 sm:text-base">
-              Landscape, Hardscape & Uplighting across {CLIENT_INFO.region}.
-            </p>
-
-            <div className="flex flex-col gap-2.5 pt-1 sm:flex-row sm:items-center">
-              <Link to="/quote" className="w-full sm:w-auto">
-                <Button size="lg" variant="accent" className="w-full sm:w-auto">
-                  Request a Quote
-                  <ArrowRight className="h-4 w-4" />
-                </Button>
-              </Link>
-              <a href={CLIENT_INFO.phoneHref} className="w-full sm:w-auto">
-                <Button
-                  size="lg"
-                  variant="outline"
-                  className="w-full border-inverted-foreground/30 bg-inverted/60 text-inverted-foreground hover:bg-inverted/80 hover:text-inverted-foreground sm:w-auto"
-                >
-                  <Phone className="h-4 w-4" />
-                  {CLIENT_INFO.phone}
-                </Button>
-              </a>
-            </div>
           </div>
         </div>
       </section>
@@ -156,7 +120,7 @@ export function HomePage() {
               <h2 className="text-xl font-bold tracking-tight text-foreground sm:text-2xl">
                 Experienced & Creative Landscape
               </h2>
-              <p className="text-sm text-muted-foreground">{CLIENT_INFO.experienceCopy}</p>
+              {/* <p className="text-sm text-muted-foreground">{CLIENT_INFO.experienceCopy}</p> */}
 
               <div className="grid grid-cols-2 gap-2 pt-1">
                 <div className="flex items-center gap-1.5 text-xs font-medium text-foreground">

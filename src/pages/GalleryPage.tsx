@@ -1,13 +1,18 @@
 import * as React from 'react'
 import { useNavigate } from 'react-router-dom'
-import { ArrowRight, Expand } from 'lucide-react'
+import { ArrowRight, ChevronDown, Expand } from 'lucide-react'
 import type { GalleryCategory, GalleryItem } from '@/types/landscape'
 import { GALLERY_ITEMS } from '@/data/fallingLeafData'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { Dialog, DialogContent } from '@/components/ui/dialog'
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from '@/components/ui/dropdown-menu'
 import { SectionHeader } from '@/components/shared/SectionHeader'
-import { cn } from '@/lib/utils'
 
 const GALLERY_TABS: { id: GalleryCategory; label: string }[] = [
   { id: 'all', label: 'All Projects' },
@@ -30,48 +35,40 @@ export function GalleryPage() {
   }, [activeCategory])
 
   return (
-    <div className="mx-auto max-w-6xl space-y-8 px-4 py-8 sm:px-6 sm:py-12">
+    <div className="mx-auto max-w-6xl space-y-5 px-4 pt-4 pb-8 sm:space-y-6 sm:px-6 sm:py-8">
       <SectionHeader
-        eyebrow="Portfolio"
         title="Photo Gallery"
         description="Tap any photo to inspect or request a similar project."
       />
 
-      {/* Category Filter Pills */}
-      <div className="flex flex-wrap gap-2">
-        {GALLERY_TABS.map((tab) => {
-          const active = activeCategory === tab.id
-          const count =
-            tab.id === 'all'
-              ? GALLERY_ITEMS.length
-              : GALLERY_ITEMS.filter((i) => i.category === tab.id).length
-          return (
-            <button
-              key={tab.id}
-              type="button"
-              onClick={() => setActiveCategory(tab.id)}
-              className={cn(
-                'inline-flex items-center gap-2 rounded-full border px-4 py-2 text-xs font-medium transition-colors cursor-pointer sm:text-sm',
-                active
-                  ? 'border-primary bg-primary text-primary-foreground'
-                  : 'border-border bg-card text-foreground hover:bg-secondary',
-              )}
-            >
-              <span>{tab.label}</span>
-              <span
-                className={cn(
-                  'rounded-full px-2 py-0.5 text-[11px]',
-                  active
-                    ? 'bg-primary-foreground/20 text-primary-foreground'
-                    : 'bg-secondary text-muted-foreground',
-                )}
+      {/* Category Dropdown */}
+      <DropdownMenu>
+        <DropdownMenuTrigger>
+          <span className="truncate">
+            {GALLERY_TABS.find((t) => t.id === activeCategory)?.label ?? 'All Projects'} (
+            {filteredItems.length})
+          </span>
+          <ChevronDown className="h-4 w-4 shrink-0 text-muted-foreground" />
+        </DropdownMenuTrigger>
+        <DropdownMenuContent>
+          {GALLERY_TABS.map((tab) => {
+            const count =
+              tab.id === 'all'
+                ? GALLERY_ITEMS.length
+                : GALLERY_ITEMS.filter((i) => i.category === tab.id).length
+            return (
+              <DropdownMenuItem
+                key={tab.id}
+                selected={activeCategory === tab.id}
+                onSelect={() => setActiveCategory(tab.id)}
               >
-                {count}
-              </span>
-            </button>
-          )
-        })}
-      </div>
+                <span>{tab.label}</span>
+                <span className="text-xs text-muted-foreground">{count}</span>
+              </DropdownMenuItem>
+            )
+          })}
+        </DropdownMenuContent>
+      </DropdownMenu>
 
       {/* Responsive Photo Grid */}
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">

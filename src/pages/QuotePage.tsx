@@ -207,9 +207,8 @@ export function QuotePage() {
   }
 
   return (
-    <div className="mx-auto max-w-3xl space-y-8 px-4 py-8 sm:px-6 sm:py-12">
+    <div className="mx-auto max-w-3xl space-y-5 px-4 pt-4 pb-8 sm:space-y-6 sm:px-6 sm:py-8">
       <SectionHeader
-        eyebrow="Get A Quote"
         title="Request an Estimate"
         description="Share yard measurements, project notes & photos."
       />

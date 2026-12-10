@@ -5,6 +5,7 @@ import { AboutPage } from '@/pages/AboutPage'
 import { ContactPage } from '@/pages/ContactPage'
 import { GalleryPage } from '@/pages/GalleryPage'
 import { HomePage } from '@/pages/HomePage'
+import { ProfilePage } from '@/pages/ProfilePage'
 import { QuotePage } from '@/pages/QuotePage'
 import { ServiceDetailPage } from '@/pages/ServiceDetailPage'
 import { ServicesPage } from '@/pages/ServicesPage'
@@ -21,6 +22,7 @@ export function App() {
           <Route path="/gallery" element={<GalleryPage />} />
           <Route path="/quote" element={<QuotePage />} />
           <Route path="/contact" element={<ContactPage />} />
+          <Route path="/profile" element={<ProfilePage />} />
           <Route path="/onboarding" element={<OnboardingScreen />} />
           <Route path="*" element={<Navigate to="/" replace />} />
         </Route>

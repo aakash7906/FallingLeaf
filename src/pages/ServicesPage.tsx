@@ -1,13 +1,18 @@
 import * as React from 'react'
-import { Search } from 'lucide-react'
+import { ChevronDown, Search } from 'lucide-react'
 import type { ServiceCategory } from '@/types/landscape'
 import { FAQS, SERVICES } from '@/data/fallingLeafData'
 import { Accordion, AccordionItem } from '@/components/ui/accordion'
 import { Button } from '@/components/ui/button'
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from '@/components/ui/dropdown-menu'
 import { Input } from '@/components/ui/input'
 import { SectionHeader } from '@/components/shared/SectionHeader'
 import { ServiceCard } from '@/components/shared/ServiceCard'
-import { cn } from '@/lib/utils'
 
 const CATEGORY_TABS: { id: ServiceCategory; label: string }[] = [
   { id: 'all', label: 'All Services' },
@@ -37,9 +42,8 @@ export function ServicesPage() {
   }, [category, query])
 
   return (
-    <div className="mx-auto max-w-6xl space-y-12 px-4 py-8 sm:px-6 sm:py-12">
+    <div className="mx-auto max-w-6xl space-y-5 px-4 pt-4 pb-8 sm:space-y-8 sm:px-6 sm:py-8">
       <SectionHeader
-        eyebrow="Services"
         title="Landscape Services"
         description="Maintenance, design, stonework & evening lighting."
       />
@@ -58,26 +62,35 @@ export function ServicesPage() {
           />
         </div>
 
-        <div className="flex flex-wrap gap-2">
-          {CATEGORY_TABS.map((tab) => {
-            const active = category === tab.id
-            return (
-              <button
-                key={tab.id}
-                type="button"
-                onClick={() => setCategory(tab.id)}
-                className={cn(
-                  'rounded-full border px-4 py-2 text-xs font-medium transition-colors cursor-pointer sm:text-sm',
-                  active
-                    ? 'border-primary bg-primary text-primary-foreground'
-                    : 'border-border bg-card text-foreground hover:bg-secondary',
-                )}
-              >
-                {tab.label}
-              </button>
-            )
-          })}
-        </div>
+
+        {/* Category Dropdown */}
+        <DropdownMenu>
+          <DropdownMenuTrigger>
+            <span className="truncate">
+              {CATEGORY_TABS.find((t) => t.id === category)?.label ?? 'All Services'} (
+              {filteredServices.length})
+            </span>
+            <ChevronDown className="h-4 w-4 shrink-0 text-muted-foreground" />
+          </DropdownMenuTrigger>
+          <DropdownMenuContent>
+            {CATEGORY_TABS.map((tab) => {
+              const count =
+                tab.id === 'all'
+                  ? SERVICES.length
+                  : SERVICES.filter((s) => s.category === tab.id).length
+              return (
+                <DropdownMenuItem
+                  key={tab.id}
+                  selected={category === tab.id}
+                  onSelect={() => setCategory(tab.id)}
+                >
+                  <span>{tab.label}</span>
+                  <span className="text-xs text-muted-foreground">{count}</span>
+                </DropdownMenuItem>
+              )
+            })}
+          </DropdownMenuContent>
+        </DropdownMenu>
       </div>
 
       {/* Services Grid or Empty State */}

@@ -40,9 +40,8 @@ export function ContactPage() {
   }
 
   return (
-    <div className="mx-auto max-w-5xl space-y-10 px-4 py-8 sm:px-6 sm:py-12">
-      <SectionHeader
-        eyebrow="Contact"
+    <div className="mx-auto max-w-5xl space-y-5 px-4 pt-4 pb-8 sm:space-y-8 sm:px-6 sm:py-8">
+      <SectionHeader     
         title="Get in Touch"
         description="Call, email, or send a quick message."
       />
